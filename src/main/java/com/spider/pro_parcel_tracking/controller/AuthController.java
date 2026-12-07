@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.spider.pro_parcel_tracking.dto.CustomerRequestDTO;
-import com.spider.pro_parcel_tracking.dto.CustomerResponseDTO;
+import com.spider.pro_parcel_tracking.dto.request.CustomerRequestDTO;
+import com.spider.pro_parcel_tracking.dto.response.CustomerResponseDTO;
 import com.spider.pro_parcel_tracking.service.CustomerService;
 
 import jakarta.validation.Valid;

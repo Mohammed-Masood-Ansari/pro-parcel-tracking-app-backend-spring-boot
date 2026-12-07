@@ -1,4 +1,4 @@
-package com.spider.pro_parcel_tracking.dto;
+package com.spider.pro_parcel_tracking.dto.response;
 
 import lombok.Data;
 

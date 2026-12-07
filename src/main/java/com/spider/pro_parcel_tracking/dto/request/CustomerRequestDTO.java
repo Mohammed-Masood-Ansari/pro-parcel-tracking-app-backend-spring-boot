@@ -1,4 +1,4 @@
-package com.spider.pro_parcel_tracking.dto;
+package com.spider.pro_parcel_tracking.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

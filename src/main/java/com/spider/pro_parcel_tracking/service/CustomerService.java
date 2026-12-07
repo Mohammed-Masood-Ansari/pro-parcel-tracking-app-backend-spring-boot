@@ -3,8 +3,8 @@ package com.spider.pro_parcel_tracking.service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.spider.pro_parcel_tracking.dto.CustomerRequestDTO;
-import com.spider.pro_parcel_tracking.dto.CustomerResponseDTO;
+import com.spider.pro_parcel_tracking.dto.request.CustomerRequestDTO;
+import com.spider.pro_parcel_tracking.dto.response.CustomerResponseDTO;
 import com.spider.pro_parcel_tracking.entity.Customer;
 import com.spider.pro_parcel_tracking.entity.Role;
 import com.spider.pro_parcel_tracking.mapper.CustomerMapper;
