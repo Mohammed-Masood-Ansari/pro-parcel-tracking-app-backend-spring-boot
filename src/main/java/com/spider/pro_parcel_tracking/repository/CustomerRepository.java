@@ -9,4 +9,6 @@ import com.spider.pro_parcel_tracking.entity.Customer;
 public interface CustomerRepository extends JpaRepository<Customer, Integer> {
 
 	Optional<Customer> findByName(String name);
+	
+	Optional<Customer> findByEmail(String email);
 }

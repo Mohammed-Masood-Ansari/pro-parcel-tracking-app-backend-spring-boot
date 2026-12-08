@@ -1,5 +1,6 @@
 package com.spider.pro_parcel_tracking.controller;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,8 +22,8 @@ public class CustomerController {
 	
 	private final AddressService addressService;
 	
-	@PostMapping
-	private ParcelBookingResponseDto parcelBooking(@RequestBody ParcelBookingRequestDto bookingRequestDto) {
+	@PostMapping(value = "parcelBooking")
+	private ParcelBookingResponseDto parcelBooking(@RequestBody ParcelBookingRequestDto bookingRequestDto,Authentication authentication) {
 		
 		return null;
 	}
