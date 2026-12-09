@@ -42,6 +42,9 @@ public class ProParcelTrackingSpringSecurity {
 
 						// Allow customer registration
 						.requestMatchers(HttpMethod.POST, "/auth/api/**").permitAll()
+						
+						//it can be accessible by customer only
+						.requestMatchers("/customer/api/**").hasRole("CUSTOMER")
 
 						// Allow Swagger
 						.requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()

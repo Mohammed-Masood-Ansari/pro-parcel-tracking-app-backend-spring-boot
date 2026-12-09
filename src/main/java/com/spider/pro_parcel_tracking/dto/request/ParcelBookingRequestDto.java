@@ -11,8 +11,6 @@ public class ParcelBookingRequestDto {
 
 	private String parcelType;
 
-	private Integer customerId;
-
 	private AddressRequestDto pickupAddress;
 
 	private AddressRequestDto droppedAddress;

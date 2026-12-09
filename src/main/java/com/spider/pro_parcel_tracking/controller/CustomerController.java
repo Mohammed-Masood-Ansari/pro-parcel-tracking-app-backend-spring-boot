@@ -25,6 +25,7 @@ public class CustomerController {
 	@PostMapping(value = "parcelBooking")
 	private ParcelBookingResponseDto parcelBooking(@RequestBody ParcelBookingRequestDto bookingRequestDto,Authentication authentication) {
 		
-		return null;
+		return parcelService.bookParcel(bookingRequestDto, authentication);
+		
 	}
 }

@@ -1,8 +1,8 @@
 package com.spider.pro_parcel_tracking.entity;
 
 import com.spider.pro_parcel_tracking.enums.ParcelStatus;
-import com.spider.pro_parcel_tracking.enums.ParcelType;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -34,11 +34,11 @@ public class Parcel {
 	@JoinColumn(name = "customer-id")
 	private Customer customer;
 
-	@OneToOne
+	@OneToOne(cascade = CascadeType.PERSIST)
 	@JoinColumn(name = "pickup_address_id")
 	private Address pickupAddress;
 
-	@OneToOne
+	@OneToOne(cascade = CascadeType.PERSIST)
 	@JoinColumn(name = "dropped_address_id")
 	private Address droppedAddress;
 }
