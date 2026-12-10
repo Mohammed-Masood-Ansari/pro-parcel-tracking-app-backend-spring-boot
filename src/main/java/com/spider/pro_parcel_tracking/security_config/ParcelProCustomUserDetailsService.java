@@ -30,7 +30,7 @@ public class ParcelProCustomUserDetailsService implements UserDetailsService {
 	            org.springframework.security.core.userdetails.User
 	                    .withUsername(customer.getEmail())
 	                    .password(customer.getPassword())
-	                    .authorities("ROLE_" + customer.getRole().getName())
+	                    .authorities(customer.getRole().getName())
 	                    .build();
 
 	    return userDetails;

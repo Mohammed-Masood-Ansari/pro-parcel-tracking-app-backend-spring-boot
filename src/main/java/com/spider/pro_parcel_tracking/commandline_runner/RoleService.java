@@ -7,12 +7,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 
 import com.spider.pro_parcel_tracking.entity.Role;
 import com.spider.pro_parcel_tracking.repository.RoleRepository;
 
 @Service
+@Order(1)
 public class RoleService implements CommandLineRunner{
 	
 	@Autowired

@@ -7,11 +7,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
 public class Admin {
 
 	@Id
@@ -25,4 +27,15 @@ public class Admin {
 	@ManyToOne
 	@JoinColumn(name = "role-id")
 	private Role role;
+
+	public Admin(String name, String email, String password, Long phone, Role role) {
+		super();
+		this.name = name;
+		this.email = email;
+		this.password = password;
+		this.phone = phone;
+		this.role = role;
+	}
+	
+	
 }

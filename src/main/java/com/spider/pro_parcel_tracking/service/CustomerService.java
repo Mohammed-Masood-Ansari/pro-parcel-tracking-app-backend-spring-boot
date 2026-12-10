@@ -12,9 +12,11 @@ import com.spider.pro_parcel_tracking.dto.request.CustomerRequestDTO;
 import com.spider.pro_parcel_tracking.dto.request.LoginRequestDTO;
 import com.spider.pro_parcel_tracking.dto.response.AuthResponseDTO;
 import com.spider.pro_parcel_tracking.dto.response.CustomerResponseDTO;
+import com.spider.pro_parcel_tracking.entity.Admin;
 import com.spider.pro_parcel_tracking.entity.Customer;
 import com.spider.pro_parcel_tracking.entity.Role;
 import com.spider.pro_parcel_tracking.mapper.CustomerMapper;
+import com.spider.pro_parcel_tracking.repository.AdminRepository;
 import com.spider.pro_parcel_tracking.repository.CustomerRepository;
 import com.spider.pro_parcel_tracking.repository.RoleRepository;
 import com.spider.pro_parcel_tracking.security_config.ParcelJwtCodeGenerator;
@@ -34,6 +36,8 @@ public class CustomerService {
 	private final PasswordEncoder passwordEncoder;
 	
 	private final RoleRepository roleRepository;
+	
+	private final AdminRepository adminRepository;
 	
 	//jwt code generator 
 	private final ParcelJwtCodeGenerator codeGenerator;

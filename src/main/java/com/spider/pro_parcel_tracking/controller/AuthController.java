@@ -13,6 +13,7 @@ import com.spider.pro_parcel_tracking.dto.request.CustomerRequestDTO;
 import com.spider.pro_parcel_tracking.dto.request.LoginRequestDTO;
 import com.spider.pro_parcel_tracking.dto.response.AuthResponseDTO;
 import com.spider.pro_parcel_tracking.dto.response.CustomerResponseDTO;
+import com.spider.pro_parcel_tracking.service.AdminService;
 import com.spider.pro_parcel_tracking.service.CustomerService;
 
 import jakarta.validation.Valid;
@@ -22,10 +23,12 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping(value = "/auth/api")
 @RequiredArgsConstructor
 public class AuthController {
-	
+
 	private static final Logger LOGGER = LoggerFactory.getLogger(AuthController.class);
 
 	private final CustomerService customerService;
+	
+	private final AdminService adminService;
 
 	// Register Customer
 	@PostMapping("/customerRegister")
@@ -41,8 +44,19 @@ public class AuthController {
 	public ResponseEntity<AuthResponseDTO> loginCustomer(@RequestBody LoginRequestDTO requestDTO) {
 
 		LOGGER.info("logincustomer controller started");
-		
+
 		AuthResponseDTO response = customerService.loginCustomer(requestDTO);
+
+		return new ResponseEntity<>(response, HttpStatus.OK);
+	}
+
+	// Register Customer
+	@PostMapping("/adminLogin")
+	public ResponseEntity<AuthResponseDTO> loginAdmin(@RequestBody LoginRequestDTO requestDTO) {
+
+		LOGGER.info("loginadmin controller started");
+
+		AuthResponseDTO response = adminService.loginAdmin(requestDTO);
 
 		return new ResponseEntity<>(response, HttpStatus.OK);
 	}

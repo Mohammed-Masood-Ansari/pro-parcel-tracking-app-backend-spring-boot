@@ -26,7 +26,7 @@ public class ParcelJwtCodeGenerator {
 		List<String> roles = authentication.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList();
 
 		// 1. Define the JWT claims
-		JwtClaimsSet claims = JwtClaimsSet.builder().issuer("event-hub").subject(authentication.getName()) // Or
+		JwtClaimsSet claims = JwtClaimsSet.builder().issuer("pro-parcel").subject(authentication.getName()) // Or
 																											// authenticator.getName()
 				.issuedAt(instantNow).expiresAt(instantNow.plus(1, ChronoUnit.HOURS)) // Set expiration time
 				.claim("roles", roles) // Custom claims if needed
