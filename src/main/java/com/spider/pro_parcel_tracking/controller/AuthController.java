@@ -15,6 +15,7 @@ import com.spider.pro_parcel_tracking.dto.response.AuthResponseDTO;
 import com.spider.pro_parcel_tracking.dto.response.CustomerResponseDTO;
 import com.spider.pro_parcel_tracking.service.AdminService;
 import com.spider.pro_parcel_tracking.service.CustomerService;
+import com.spider.pro_parcel_tracking.service.DeliveryAgentService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,8 @@ public class AuthController {
 	private final CustomerService customerService;
 	
 	private final AdminService adminService;
+	
+	private final DeliveryAgentService agentService;
 
 	// Register Customer
 	@PostMapping("/customerRegister")
@@ -39,7 +42,7 @@ public class AuthController {
 		return new ResponseEntity<>(response, HttpStatus.CREATED);
 	}
 
-	// Register Customer
+	// Customer Login
 	@PostMapping("/customerLogin")
 	public ResponseEntity<AuthResponseDTO> loginCustomer(@RequestBody LoginRequestDTO requestDTO) {
 
@@ -50,13 +53,25 @@ public class AuthController {
 		return new ResponseEntity<>(response, HttpStatus.OK);
 	}
 
-	// Register Customer
+	// Admin Login
 	@PostMapping("/adminLogin")
 	public ResponseEntity<AuthResponseDTO> loginAdmin(@RequestBody LoginRequestDTO requestDTO) {
 
 		LOGGER.info("loginadmin controller started");
 
 		AuthResponseDTO response = adminService.loginAdmin(requestDTO);
+
+		return new ResponseEntity<>(response, HttpStatus.OK);
+	}
+	
+
+	// Admin Login
+	@PostMapping("/agentLogin")
+	public ResponseEntity<AuthResponseDTO> loginAgent(@RequestBody LoginRequestDTO requestDTO) {
+
+		LOGGER.info("LoginAgent controller started");
+
+		AuthResponseDTO response = agentService.loginAgent(requestDTO);
 
 		return new ResponseEntity<>(response, HttpStatus.OK);
 	}

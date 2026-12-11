@@ -12,7 +12,7 @@ import com.spider.pro_parcel_tracking.repository.RoleRepository;
 
 import lombok.RequiredArgsConstructor;
 
-@Service
+@Service(value = "Runner-Admin-Service")
 @RequiredArgsConstructor
 @Order(2)
 public class AdminService implements CommandLineRunner{

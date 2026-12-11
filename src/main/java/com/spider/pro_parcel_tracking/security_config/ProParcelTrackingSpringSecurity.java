@@ -45,6 +45,8 @@ public class ProParcelTrackingSpringSecurity {
 						
 						//it can be accessible by customer only
 						.requestMatchers("/customer/api/**").hasRole("CUSTOMER")
+						.requestMatchers("/admin/api/**").hasRole("ADMIN")
+						.requestMatchers("/delivery-agent/api/**").hasAnyRole("ADMIN","AGENT")
 
 						// Allow Swagger
 						.requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
